@@ -61,7 +61,7 @@ cd moaplay
 ```bash
 # 예시 파일을 복사한 뒤 값을 채워주세요 (Google OAuth 키 등)
 cp backend/.env.example backend/.env
-cp frontend/moaplay-typescript/.env.example frontend/moaplay-typescript/.env
+cp frontend/.env.example frontend/.env
 ```
 
 | 위치 | 변수 | 설명 |
@@ -89,7 +89,7 @@ python run.py
 
 ### 4. 프론트엔드 실행 (별도 터미널)
 ```bash
-cd frontend/moaplay-typescript
+cd frontend
 npm install
 npm run dev
 ```
@@ -110,7 +110,7 @@ pytest test/
 
 ### 프론트엔드 검사
 ```bash
-cd frontend/moaplay-typescript
+cd frontend
 npm run lint   # ESLint 검사
 npm run build  # 타입 체크(tsc) + 프로덕션 빌드
 ```
@@ -119,17 +119,16 @@ npm run build  # 타입 체크(tsc) + 프로덕션 빌드
 
 ```
 moaplay/
-├── frontend/
-│   └── moaplay-typescript/   # React + TypeScript 프론트엔드
-│       └── src/
-│           ├── assets/       # 에셋 파일
-│           ├── components/   # 재사용 가능 컴포넌트
-│           ├── contexts/     # 인증/알림 컨텍스트
-│           ├── hooks/        # 커스텀 훅
-│           ├── pages/        # 페이지 컴포넌트
-│           ├── services/     # API 서비스
-│           ├── styles/       # styled-components
-│           └── types/        # TypeScript 타입
+├── frontend/                 # React + TypeScript 프론트엔드
+│   └── src/
+│       ├── assets/           # 에셋 파일
+│       ├── components/       # 재사용 가능 컴포넌트
+│       ├── contexts/         # 인증/알림 컨텍스트
+│       ├── hooks/            # 커스텀 훅
+│       ├── pages/            # 페이지 컴포넌트
+│       ├── services/         # API 서비스
+│       ├── styles/           # styled-components
+│       └── types/            # TypeScript 타입
 ├── backend/                  # Flask 백엔드
 │   ├── app/
 │   │   ├── routes/           # API 라우트 (블루프린트, /api prefix)
