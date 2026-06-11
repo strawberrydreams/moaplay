@@ -104,7 +104,7 @@ export const NotificationDropdown: React.FC = () => {
                                         })}
                                     </Time>
                                 </ContentWrapper>
-                                <DeleteBtn onClick={() => handleDelete(r.notification?.id)}>
+                                <DeleteBtn onClick={() => r.notification && handleDelete(r.notification.id)}>
                                     <FaTrashAlt />
                                 </DeleteBtn>
                             </NotificationItem>

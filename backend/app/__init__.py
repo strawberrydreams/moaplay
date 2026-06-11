@@ -20,7 +20,7 @@ def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True, static_folder=static_folder, static_url_path='/static')
     
     app.config.from_mapping(
-        SECRET_KEY = 'dev',
+        SECRET_KEY = os.environ.get('SECRET_KEY', 'dev'),
         DATABASE = os.path.join(app.instance_path, "moaplay_dev.sqlite"),
         SQLALCHEMY_DATABASE_URI = f'sqlite:///{os.path.join(app.instance_path, "moaplay_dev.db")}'
     )

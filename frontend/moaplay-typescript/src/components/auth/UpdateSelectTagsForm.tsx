@@ -52,11 +52,7 @@ const UpdateTagsForm: React.FC<UpdateTagsFormProps> = ({
       try {
         const data = await tagsApi.list();
 
-        const safeData = Array.isArray(data?.tags)
-          ? data.tags
-          : Array.isArray(data)
-          ? data
-          : [];
+        const safeData = Array.isArray(data) ? data : [];
 
                 if (!Array.isArray(safeData)) throw new Error("잘못된 태그 데이터 형식");
                 setTags(safeData);

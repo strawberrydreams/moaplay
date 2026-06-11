@@ -90,7 +90,6 @@ export const NotificationsProvider: React.FC<NotificationsProviderProps> = ({ ch
                 setUnreadCount((prev) => prev + 1);
 
                 toast.info(`🔔 ${data.title}`, {
-                    body: data.message,
                     autoClose: 3000,
                 });
             } catch (error) {

@@ -35,6 +35,7 @@ interface UseAdminDashboardReturn {
     refreshStats: () => Promise<void>;
     loadPendingEvents: (page?: number) => Promise<void>;
     loadApprovedEvents: (page?: number) => Promise<void>;
+    loadUsers: (page?: number, role?: string, userId?: string) => Promise<void>;
     approveEvent: (eventId: number) => Promise<void>;
     rejectEvent: (eventId: number, reason: string) => Promise<void>;
 }
@@ -178,7 +179,6 @@ export const useAdminDashboard = (): UseAdminDashboardReturn => {
     }, [refreshStats, loadPendingEvents]);
 
     // 사용자 목록 조회 (role, user_id 필터 + pagination)
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const loadUsers = useCallback(
         async (page: number = 1, role?: string, userId?: string) => {
             try {
@@ -233,6 +233,7 @@ export const useAdminDashboard = (): UseAdminDashboardReturn => {
         refreshStats,
         loadPendingEvents,
         loadApprovedEvents,
+        loadUsers,
         approveEvent,
         rejectEvent,
     };

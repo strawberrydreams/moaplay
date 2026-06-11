@@ -3,9 +3,23 @@
 venv
 __pycache__/
 instance/
-upload
+uploads/
+
+# 환경 변수 파일 (시크릿 포함 — 절대 커밋 금지)
+.env
+.env.*
+!.env.example
+
+# AI 코딩 도구 설정/메모리 (개인 설정 — 커밋 금지)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENT.md
+AGENTS.md
+GEMINI.md
+.cursor/
 
 # frontend gitignore
 # macOS Finder가 파일별 특징을 기억하기 위해 자동으로 생성하는 파일
-.DS_Store 
-node_moudules/
+.DS_Store
+node_modules/

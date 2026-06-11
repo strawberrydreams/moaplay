@@ -46,7 +46,7 @@ function MainPage() {
     const handleSyncToGoogle = useCallback(async () => {
         // 7-1. 우선 구글 연동 여부 체크
         if (!isGoogleConnected) {
-            const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const base = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
             // 연동 안 되어 있으면 OAuth 시작
             window.location.href = `${base}/google/auth`;
             return;

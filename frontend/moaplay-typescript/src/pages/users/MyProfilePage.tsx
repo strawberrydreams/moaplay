@@ -141,7 +141,7 @@ const MyProfilePage: React.FC = () => {
         }
     };
 
-    const handleScroll = (ref: React.RefObject<HTMLDivElement>, setStart: any, setEnd: any) => {
+    const handleScroll = (ref: React.RefObject<HTMLDivElement | null>, setStart: any, setEnd: any) => {
         if (!ref.current) return;
         const { scrollLeft, scrollWidth, clientWidth } = ref.current;
         setStart(scrollLeft <= 0);
@@ -395,7 +395,7 @@ const MyProfilePage: React.FC = () => {
                 >
                     <FieldEditForm
                         field={editingField}
-                        initialValue={String(userData[editingField] || '')}
+                        initialValue={String(userData?.[editingField] || '')}
                         onCancel={() => setEditingField(null)}
                         onSave={(value) => handleFieldUpdate(editingField, value)}
                     />

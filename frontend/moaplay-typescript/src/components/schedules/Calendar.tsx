@@ -103,7 +103,7 @@ const Calendar: React.FC<ICalendarProps> = ({
     };
 
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const handleDateClick = (arg: DateClickArg) => {
+    const handleDateClick = (_arg: DateClickArg) => {
         // console.log('빈 날짜 클릭됨:', arg.dateStr);
         const originalEvent = events.find(e => String(e.id) === clickedEventId);
 

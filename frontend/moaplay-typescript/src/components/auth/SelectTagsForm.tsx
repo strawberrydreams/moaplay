@@ -49,11 +49,7 @@ const SelectTagsForm: React.FC<SelectTagsFormProps> = ({
                 const data = await tagsApi.list();
 
                 // 서버 응답이 배열인지 확인 (또는 {tags: [...]} 형태 지원)
-                const safeData = Array.isArray(data?.tags)
-                    ? data.tags
-                    : Array.isArray(data)
-                        ? data
-                        : [];
+                const safeData = Array.isArray(data) ? data : [];
 
                 setTags(safeData);
                 setFilteredTags(safeData);

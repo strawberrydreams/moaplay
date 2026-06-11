@@ -1,5 +1,4 @@
 import axiosInstance from './core/axios';
-import type { Users } from '../types/users';
 import type { NotificationListResponse } from '../types/notifications';
 
 /** (POST) 알림 발송

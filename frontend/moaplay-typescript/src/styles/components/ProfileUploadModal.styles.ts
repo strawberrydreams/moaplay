@@ -1,7 +1,6 @@
 // src/styles/ProfileUploadModal.styles.ts
 
 import styled from 'styled-components';
-import { FaCamera } from 'react-icons/fa';
 
 
 export const Container = styled.div`

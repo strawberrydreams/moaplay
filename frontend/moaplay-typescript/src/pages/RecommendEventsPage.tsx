@@ -58,26 +58,6 @@ const FallbackNotice = styled.div`
 `;
 
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const MoreButton = styled.button`
-    display: block;
-    margin: 0 auto;
-    padding: 0.8rem 1.5rem;
-    border: none;
-    border-radius: 25px;
-    background: #f0f0f0;
-    color: #333;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-        background: #e0e0e0;
-    }
-
-    &:focus { outline : none; }
-`;
-
 const RecommendedEventsPage: React.FC = () => {
     const { user } = useAuthContext();
     const [events, setEvents] = useState<E.Event[]>([]);
@@ -111,7 +91,7 @@ const RecommendedEventsPage: React.FC = () => {
                     page: 1,
                     per_page: 12,
                     status: 'approved',
-                    tags: tags.join(','),
+                    tags: tags,
                     sort: 'start_date',
                     order: 'desc',
                 });

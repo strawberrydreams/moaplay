@@ -63,10 +63,10 @@ const EventSearchPage: React.FC = () => {
     const [page, setPage] = React.useState(1);
     const [hasMore, setHasMore] = React.useState(true);
     const [loadingMore, setLoadingMore] = React.useState(false);
-    const [setIsTyping] = React.useState(false);
+    const [, setIsTyping] = React.useState(false);
 
     const bottomRef = useRef<HTMLDivElement | null>(null);
-    const typingTimeout = useRef<NodeJS.Timeout | null>(null);
+    const typingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     /** ✅ 이벤트 데이터 로드 함수 (API 연동) */
     const fetchEvents = async (pageToLoad: number, customValues?: E.GetEventsPayload) => {

@@ -191,13 +191,13 @@ const EventDetailPage: React.FC = () => {
           <button onClick={handleAddSchedule} title="일정 추가">
             <FaRegCalendarPlus color="#1E1E1E" size={20} />
           </button>
-            {user && (
-              (user.role === 'admin' || (user.role === 'host' && user.id === eventDetail?.host.id))
+            {user && eventDetail && (
+              (user.role === 'admin' || (user.role === 'host' && user.id === eventDetail.host.id))
             ) && (
               <>
               {/* 알림 드롭다운 */}
                <NotificationFormDropdown
-                  eventId={eventDetail?.id}
+                  eventId={eventDetail.id}
                   position={"left"}
                 />
                 <button onClick={handleEditEvent} title="행사 수정">

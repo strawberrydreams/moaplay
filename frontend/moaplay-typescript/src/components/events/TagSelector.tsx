@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 // 태그 선택 기능 Props
 interface TagSelectorProps {
+    availableTags?: string[];
     selectedTags: string[];
     onTagsChange: (tags: string[]) => void;
     maxTags?: number;

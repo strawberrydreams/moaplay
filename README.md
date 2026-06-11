@@ -13,158 +13,134 @@ Moaplay는 대한민국의 다양한 행사 정보를 한 곳에서 확인하고
 - **👥 사용자 인증**: 세션/쿠키 기반 로그인 지원
 - **🏢 주최자 인증**: 공식 행사 주최자 인증 시스템
 - **🛡️ 관리자 기능**: 행사 승인, 사용자 관리, 통계 대시보드
+- **🕷️ 행사 크롤러**: VISITKOREA 등 외부 소스에서 행사 정보 수집
+- **🔔 실시간 알림**: SSE 기반 알림 스트림 및 Google Calendar 연동
 
 ## 🏗️ 기술 스택
 
 ### Dependencies Update
-2025.12.09 기준 react / react-dom을 최신 안정 버전(19.2.1)으로 업데이트했습니다.
-최근 React 특정 버전의 RSC 역직렬화 취약점(CVE-2025-55182) 관련 보안 개선 사항이 포함되어 있습니다.
+2026.06.12 기준 전체 의존성을 최신 안정 버전으로 업데이트했습니다.
+- Frontend: React 19.2.7, Vite 8 (Rolldown 기반), TypeScript 6.0, ESLint 10 등
+- Backend: Flask 3.1.3, SQLAlchemy 2.0.50, pytest 9 등
+
+(이전 업데이트: 2025.12.09 React RSC 역직렬화 취약점(CVE-2025-55182) 대응을 위한 react / react-dom 19.2.1 상향)
 
 ### Frontend
-- **React 19** + **TypeScript** + **Vite**
+- **React 19** + **TypeScript** + **Vite 8**
 - **styled-components** (CSS-in-JS)
 - **FullCalendar** (달력 라이브러리)
-- **Naver Maps API** (지도 서비스)
 - **Axios** (HTTP 클라이언트)
+- **react-hook-form** + **yup** (폼/유효성 검사)
 
 ### Backend
-- **Flask** + **Python 3+**
-- **SQLAlchemy** (ORM)
-- **MySQL 8+** (데이터베이스)
-- **Session** + **Cookie** (인증)
+- **Flask 3** + **Python 3**
+- **SQLAlchemy 2** (ORM, Flask-SQLAlchemy)
+- **SQLite** (개발용 기본 DB — `backend/app/instance/`에 생성)
+- **Flask-Login** (세션/쿠키 기반 인증)
+- **Google Calendar API** (OAuth 연동)
 
 ### DevOps & Tools (도입 예정)
-- **Docker 28+** + **Docker Compose** (컨테이너)
+- **Docker** + **Docker Compose** (컨테이너)
 - **Nginx** (리버스 프록시)
 - **GitHub Actions** (CI/CD)
-- **Prometheus** + **Grafana** (모니터링)
+- **MySQL 8+** (운영 데이터베이스 전환)
 
 ## 🚀 빠른 시작
 
 ### 필수 요구사항
-- Node.js 20 이상
-- Python 3 이상
-- MySQL 8 이상
-- Docker 28 이상 (선택)
+- Node.js 20.19 이상 (Vite 8 요구사항)
+- Python 3.10 이상
 
 ### 1. 저장소 클론
 ```bash
-git clone https://github.com/your-org/moaplay-community.git
-cd moaplay-community
+git clone https://github.com/mui0227/moaplay.git
+cd moaplay
 ```
 
-### 2. 환경 설정
+### 2. 환경 변수 설정
 ```bash
-# 환경 변수 파일 생성
-cp .env.example .env
-cp backend/.env.sample backend/.env
-cp frontend/.env.sample frontend/.env
-
-# 환경 변수 편집 (데이터베이스, OAuth 키 등)
-nano .env
+# 예시 파일을 복사한 뒤 값을 채워주세요 (Google OAuth 키 등)
+cp backend/.env.example backend/.env
+cp frontend/moaplay-typescript/.env.example frontend/moaplay-typescript/.env
 ```
 
-### 3. Docker로 실행 (권장)
+| 위치 | 변수 | 설명 |
+|------|------|------|
+| backend/.env | `SECRET_KEY` | Flask 세션 서명 키 (운영 환경에서는 필수 변경) |
+| backend/.env | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` | Google OAuth · Calendar 연동 |
+| backend/.env | `UPLOAD_FOLDER` / `SERVER_URL` | 이미지 업로드 경로/URL (선택) |
+| frontend/.env | `VITE_API_BASE_URL` | 백엔드 API 베이스 URL (`/api` 포함) |
+
+⚠️ `.env` 파일은 절대 커밋하지 마세요. (`.gitignore`에 등록되어 있습니다)
+
+### 3. 백엔드 실행
 ```bash
-# 전체 스택 실행
-docker-compose up -d
-
-# 로그 확인
-docker-compose logs -f
-```
-
-### 4. 로컬 개발 환경 실행
-
-#### 방법 A: 자동 스크립트 (HTTPS, 권장)
-```bash
-# 모든 설정 자동 확인 및 HTTPS 서버 시작
-./start-https-dev.sh
-
-# 서버 중지
-./stop-dev.sh
-```
-
-#### 방법 B: 수동 실행 (HTTPS)
-```bash
-# 백엔드 실행
 cd backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-./generate_certs.sh  # SSL 인증서 생성
-flask db upgrade
-python app.py
 
-# 프론트엔드 실행 (별도 터미널)
-cd frontend
+# DB 초기화 + 샘플 데이터 생성
+python create_db.py
+
+# 서버 실행 (http://localhost:5000)
+python run.py
+```
+
+### 4. 프론트엔드 실행 (별도 터미널)
+```bash
+cd frontend/moaplay-typescript
 npm install
 npm run dev
 ```
 
-#### 방법 C: HTTP로 실행 (HTTPS 없이)
-```bash
-# backend/.env에서 USE_HTTPS=false 설정
-# frontend/.env에서 VITE_API_URL=http://localhost:8000 설정
-# 위 방법 B와 동일하게 실행
-```
-
 ### 5. 접속
-- **프론트엔드**: https://localhost:5173 (또는 http://localhost:5173)
-- **백엔드 API**: https://localhost:5000 (또는 http://localhost:5000)
+- **프론트엔드**: http://localhost:5173
+- **백엔드 API**: http://localhost:5000/api
 
-⚠️ **HTTPS 사용 시**: 브라우저에서 자체 서명 인증서 경고가 표시됩니다. mkcert 등 별도 SSL 인증서를 설치하여 사용하세요.
+개발 서버는 `/api` 요청을 백엔드(5000번 포트)로 프록시합니다 (`vite.config.ts` 참고).
 
-📖 **HTTPS 설정 가이드**: 자세한 내용은 [HTTPS_SETUP_GUIDE.md](HTTPS_SETUP_GUIDE.md)를 참조하세요.
-
-## 🧪 테스트
-
-### 프론트엔드 테스트
-```bash
-cd frontend
-npm run test          # 단위 테스트 실행
-npm run test:coverage # 커버리지 포함 테스트
-npm run test:ui       # UI 테스트 실행
-```
+## 🧪 테스트 & 검사
 
 ### 백엔드 테스트
 ```bash
 cd backend
-pytest                    # 전체 테스트 실행
-pytest --cov=app         # 커버리지 포함 테스트
+pytest test/
 ```
 
-### 통합 테스트
+### 프론트엔드 검사
 ```bash
-# Docker 환경에서 전체 테스트
-docker-compose -f docker-compose.test.yml up --abort-on-container-exit
+cd frontend/moaplay-typescript
+npm run lint   # ESLint 검사
+npm run build  # 타입 체크(tsc) + 프로덕션 빌드
 ```
 
 ## 🏗️ 프로젝트 구조
 
 ```
 moaplay/
-├── frontend/                 # React 프론트엔드
-│   ├── src/
-│   │   ├── assets/            # 에셋 파일
-│   │   ├── components/      # 재사용 가능 컴포넌트
-│   │   ├── contexts/        # 인증 관련 컨텍스트
-│   │   ├── hooks/            # 커스텀 후크
-│   │   ├── pages/            # 페이지 컴포넌트
-│   │   ├── services/        # API 서비스
-│   │   ├── styles/            # styled-components
-│   │   ├── test/                # 테스트 파일
-│   │   └── types/            # TypeScript 타입
-│   └── public/
-├── backend/                     # Flask 백엔드
+├── frontend/
+│   └── moaplay-typescript/   # React + TypeScript 프론트엔드
+│       └── src/
+│           ├── assets/       # 에셋 파일
+│           ├── components/   # 재사용 가능 컴포넌트
+│           ├── contexts/     # 인증/알림 컨텍스트
+│           ├── hooks/        # 커스텀 훅
+│           ├── pages/        # 페이지 컴포넌트
+│           ├── services/     # API 서비스
+│           ├── styles/       # styled-components
+│           └── types/        # TypeScript 타입
+├── backend/                  # Flask 백엔드
 │   ├── app/
-│   │   ├── routes/            # API 라우트
-│   │   ├── models/          # 데이터 모델
-│   │   ├── services/        # 비즈니스 서비스
-│   │   ├── instance/        # 인스턴스 DB
-│   │   └── uploads/        # 이미지 업로드 시 저장 디렉터리
-│   └── tests/              # 테스트 파일
-└── docs/                     # 문서
- 
+│   │   ├── routes/           # API 라우트 (블루프린트, /api prefix)
+│   │   ├── models/           # SQLAlchemy 데이터 모델
+│   │   ├── services/         # 비즈니스 서비스 (Google Calendar 등)
+│   │   └── instance/         # 인스턴스 DB (자동 생성)
+│   ├── test/                 # pytest 테스트
+│   ├── uploads/              # 이미지 업로드 저장 디렉터리
+│   ├── create_db.py          # DB 초기화 스크립트
+│   └── run.py                # 서버 실행 엔트리포인트
+└── images/                   # README 등 문서용 이미지
 ```
 
 ## 🔧 개발 워크플로우
@@ -173,45 +149,7 @@ moaplay/
 2. **브랜치 생성**: `feature/기능명` 또는 `fix/버그명` 형식
 3. **개발**: 로컬 환경에서 개발 및 테스트
 4. **커밋**: Conventional Commits 규칙 준수
-5. **Pull Request**: 코드 리뷰 및 CI/CD 파이프라인 통과
-6. **배포**: 승인 후 배포
-
-
-## 🚀 배포 (도입 예정)
-
-### 스테이징 환경
-```bash
-# 스테이징 배포
-git push origin develop
-# GitHub Actions가 자동으로 스테이징 환경에 배포
-```
-
-### 프로덕션 환경
-```bash
-# 프로덕션 배포
-git push origin main
-# GitHub Actions가 자동으로 프로덕션 환경에 배포
-```
-
-### 수동 배포
-```bash
-# Blue-Green 배포 스크립트 실행
-./deploy.sh production
-
-# 롤백 (필요시)
-./scripts/rollback.sh
-```
-
-## 📊 모니터링 (도입 예정)
-
-- **애플리케이션 로그**: ELK Stack (Elasticsearch, Logstash, Kibana)
-- **성능 모니터링**: Prometheus + Grafana
-- **에러 추적**: 내장 에러 추적 시스템
-- **헬스체크**: `/api/health` 엔드포인트
-
-### 모니터링 대시보드 접속
-- **Grafana**: http://localhost:3000
-- **Prometheus**: http://localhost:9090
+5. **Pull Request**: 코드 리뷰 통과 후 병합
 
 ## 🤝 기여하기
 1. 이 저장소를 Fork합니다
@@ -234,7 +172,7 @@ git push origin main
 
 이 프로젝트는 다음 오픈소스 프로젝트들의 도움을 받았습니다:
 
-- [React](https://reactjs.org/)
+- [React](https://react.dev/)
 - [Flask](https://flask.palletsprojects.com/)
 - [FullCalendar](https://fullcalendar.io/)
 - [styled-components](https://styled-components.com/)
